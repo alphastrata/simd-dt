@@ -1,0 +1,21 @@
+[package]
+name = "simd-dt"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "*", optional = true }
+
+[dev-dependencies]
+chrono = "*"
+criterion = { version = "0.5", features = ["html_reports"] }
+rand = "0.9.2"
+
+[features]
+default = []
+chrono = ["dep:chrono"]
+
+
+[[bench]]
+name = "filter_bench"
+harness = false
