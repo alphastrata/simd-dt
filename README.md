@@ -71,7 +71,7 @@ cargo test -F chrono
 It is not uncommon for the `rustc+llvm` to have your back and just use SIMD ops on vanilla code you write with Rust, especially with `rustc` and the compiler team being as awesome as they are.
 But, sometimes the optimisations don't happen (for reasons unknown to me) -- which is why I wrote this library, to 'grab the bull by the horns' so to speak.
 
-Benchmarks run on a dataset made up of the commit history timestmaps from the rust-project itself, at the time of writing this read me there's ~304,000 of them.
+Benchmarks run on a dataset made up of the commit history timestamps from the rust-project itself, at the time of writing this read me there's ~304,000 of them.
 
 ```sh
 ❯ dust test_data/
@@ -81,9 +81,9 @@ Benchmarks run on a dataset made up of the commit history timestmaps from the ru
 304037 
 ```
 
-On a relatively new AMD laptop CPU (quite system, but, on battery), AMD Ryzen 7 7840U, note that the benchmark randomises the ordering of the timestamps from the raw data after reading them.
+On a relatively new AMD laptop CPU (quiet system, but, on battery), AMD Ryzen 7 7840U, note that the benchmark randomises the ordering of the timestamps from the raw data after reading them.
 
-The timestamps in the `benches/filter_bench.rs` are set to be (as close is as practical) to the median timestamp, so for all `>` or `<` ops ~50% of the data is either side, this is in an attempt to elliminate the branch-predictor's potential effects on results.
+The timestamps in the `benches/filter_bench.rs` are set to be (as close is as practical) to the median timestamp, so for all `>` or `<` ops ~50% of the data is either side, this is in an attempt to eliminate the branch-predictor's potential effects on results.
 
 ## Results:
 
